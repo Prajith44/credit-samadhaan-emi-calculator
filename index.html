@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Credit Samadhaan – EMI Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="brand-header">
+      <div class="brand-badge" aria-label="Credit Samadhaan">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Credit Samadhaan</span>
+      </div>
+      <h1>EMI Calculator</h1>
+      <p class="subtitle">
+        Calculate your monthly loan payments and plan your finances with confidence.
+      </p>
+    </header>
+
+    <main class="calculator-card" aria-labelledby="calculator-heading">
+      <h2 id="calculator-heading" class="sr-only">Loan EMI Calculator Controls and Results</h2>
+
+      <section class="inputs-section" aria-label="Loan parameters">
+        <form id="emi-form" novalidate>
+          <!-- Loan Amount -->
+          <div class="form-group" id="loan-amount-group">
+            <div class="label-row">
+              <label for="loan-amount">Loan Amount</label>
+              <div class="input-wrapper">
+                <span class="input-affix prefix" aria-hidden="true">&#8377;</span>
+                <input
+                  type="number"
+                  id="loan-amount"
+                  name="loanAmount"
+                  value="500000"
+                  min="1"
+                  step="any"
+                  inputmode="numeric"
+                  aria-describedby="loan-amount-error loan-amount-hint"
+                />
+              </div>
+            </div>
+            <input
+              type="range"
+              id="loan-amount-slider"
+              class="range-slider"
+              min="10000"
+              max="10000000"
+              step="10000"
+              value="500000"
+              aria-label="Loan Amount Slider"
+            />
+            <div class="range-limits" id="loan-amount-hint">
+              <span>&#8377;10,000</span>
+              <span>&#8377;1,00,00,000</span>
+            </div>
+            <p class="error-message" id="loan-amount-error" role="alert" aria-live="polite"></p>
+          </div>
+
+          <!-- Annual Interest Rate -->
+          <div class="form-group" id="interest-rate-group">
+            <div class="label-row">
+              <label for="interest-rate">Annual Interest Rate</label>
+              <div class="input-wrapper">
+                <input
+                  type="number"
+                  id="interest-rate"
+                  name="interestRate"
+                  value="8.5"
+                  min="0"
+                  max="50"
+                  step="any"
+                  inputmode="decimal"
+                  aria-describedby="interest-rate-error interest-rate-hint"
+                />
+                <span class="input-affix suffix" aria-hidden="true">%</span>
+              </div>
+            </div>
+            <input
+              type="range"
+              id="interest-rate-slider"
+              class="range-slider"
+              min="0"
+              max="30"
+              step="0.1"
+              value="8.5"
+              aria-label="Annual Interest Rate Slider"
+            />
+            <div class="range-limits" id="interest-rate-hint">
+              <span>0%</span>
+              <span>30%</span>
+            </div>
+            <p class="error-message" id="interest-rate-error" role="alert" aria-live="polite"></p>
+          </div>
+
+          <!-- Loan Tenure -->
+          <div class="form-group" id="loan-tenure-group">
+            <div class="label-row">
+              <label for="loan-tenure">
+                Loan Tenure
+                <span class="tenure-badge" id="tenure-display">5 Years (60 Months)</span>
+              </label>
+              <div class="input-wrapper">
+                <input
+                  type="number"
+                  id="loan-tenure"
+                  name="loanTenure"
+                  value="5"
+                  min="0.5"
+                  max="40"
+                  step="any"
+                  inputmode="decimal"
+                  aria-describedby="loan-tenure-error loan-tenure-hint"
+                />
+                <span class="input-affix suffix">Yrs</span>
+              </div>
+            </div>
+            <input
+              type="range"
+              id="loan-tenure-slider"
+              class="range-slider"
+              min="1"
+              max="30"
+              step="1"
+              value="5"
+              aria-label="Loan Tenure Slider"
+            />
+            <div class="range-limits" id="loan-tenure-hint">
+              <span>1 Year</span>
+              <span>30 Years</span>
+            </div>
+            <p class="error-message" id="loan-tenure-error" role="alert" aria-live="polite"></p>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="button-group">
+            <button type="submit" id="calculate-btn" class="btn btn-primary">
+              Calculate EMI
+            </button>
+            <button type="button" id="reset-btn" class="btn btn-secondary">
+              Reset
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="results-section" aria-label="EMI calculation results" aria-live="polite">
+        <div class="emi-highlight-card">
+          <span class="result-label">Monthly EMI</span>
+          <strong class="emi-value" id="monthly-emi">&#8377;10,258</strong>
+          <span class="emi-subtext" id="emi-tenure-summary">For 60 monthly instalments</span>
+        </div>
+
+        <div class="status-banner" id="validation-banner" role="alert" hidden>
+          Please correct the highlighted fields to view your EMI breakdown.
+        </div>
+
+        <div class="breakdown-visual" aria-label="Principal versus interest breakdown">
+          <div class="breakdown-header">
+            <span>Payment Breakdown</span>
+            <span class="breakdown-ratio" id="breakdown-ratio">81.2% Principal / 18.8% Interest</span>
+          </div>
+          <div class="progress-track" role="img" aria-label="Principal and Interest proportion bar">
+            <div class="progress-principal" id="principal-bar" style="width: 81.2%"></div>
+            <div class="progress-interest" id="interest-bar" style="width: 18.8%"></div>
+          </div>
+          <div class="breakdown-legend">
+            <div class="legend-item">
+              <span class="legend-dot principal-dot" aria-hidden="true"></span>
+              <span>Principal (<span id="principal-percent">81.2%</span>)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot interest-dot" aria-hidden="true"></span>
+              <span>Interest (<span id="interest-percent">18.8%</span>)</span>
+            </div>
+          </div>
+        </div>
+
+        <dl class="summary-grid">
+          <div class="summary-item">
+            <dt>Principal Amount</dt>
+            <dd id="principal-amount">&#8377;5,00,000</dd>
+          </div>
+          <div class="summary-item">
+            <dt>Total Interest</dt>
+            <dd id="total-interest" class="accent-interest">&#8377;1,15,496</dd>
+          </div>
+          <div class="summary-item total-row">
+            <dt>Total Payment</dt>
+            <dd id="total-payment">&#8377;6,15,496</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>Credit Samadhaan &middot; Standard reducing-balance EMI calculation</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
